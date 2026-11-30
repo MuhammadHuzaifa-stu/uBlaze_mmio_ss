@@ -1,6 +1,7 @@
 package display_pkg;
     
-    parameter  CD = 12; // color depth: 4 + 4 + 4
+    parameter  CD      = 12; // color depth: 4 + 4 + 4
+    parameter  VRAM_DW = 9;  // frame buffer data width
 
     // vga 640 x 480 sync parameters
     localparam HD = 640; // horizontal display area
