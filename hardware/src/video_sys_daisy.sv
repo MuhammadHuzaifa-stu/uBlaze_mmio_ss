@@ -162,26 +162,40 @@ module video_sys_daisy
         .so_rgb  ( user4_rgb4                     ) 
     );
 
-    // ToDo: Add ghost_sprite core
+    vga_sprite_ghost_core # (
+        .ADDR_WIDTH       ( 10         ),
+        .VIDEO_REG_DWIDTH ( DATA_WIDTH ),
+        .KEY_COLOR        ( KEY_COLOR  )
+    ) v3_vga_sprite_ghost_core (
+        .clk     ( clk_sys                        ),
+        .arst_n  ( arst_n                         ),
+        .x       ( x                              ),
+        .y       ( y                              ),
+        .cs      ( slot_cs_array       [V3_GHOST] ),
+        .write   ( slot_mem_wr_array   [V3_GHOST] ),
+        .addr    ( slot_reg_addr_array [V3_GHOST] ),
+        .wr_data ( slot_wr_data_array  [V3_GHOST] ),
+        .si_rgb  ( user4_rgb4                     ),
+        .so_rgb  ( ghost_rgb3                     ) 
+    );
 
     // ToDo: Add osd core
 
-    // ToDo: Add mouse_sprite core
     vga_mouse_sprite_core # (
         .ADDR_WIDTH       ( 10         ), // mouse sprite is of size 32x32 -> 2^5 x 2^5
         .VIDEO_REG_DWIDTH ( DATA_WIDTH ),
         .KEY_COLOR        ( KEY_COLOR  )
     ) v1_vga_mouse_sprite_core (
-        .clk     ( clk_sys ),
-        .arst_n  ( arst_n  ),
-        .x       ( x ),
-        .y       ( y ),
+        .clk     ( clk_sys                        ),
+        .arst_n  ( arst_n                         ),
+        .x       ( x                              ),
+        .y       ( y                              ),
         .cs      ( slot_cs_array       [V1_MOUSE] ),
         .write   ( slot_mem_wr_array   [V1_MOUSE] ),
         .addr    ( slot_reg_addr_array [V1_MOUSE] ),
         .wr_data ( slot_wr_data_array  [V1_MOUSE] ),
-        .si_rgb  ( osd_rgb2 ),
-        .so_rgb  ( mouse_rgb1 ) 
+        .si_rgb  ( osd_rgb2                       ),
+        .so_rgb  ( mouse_rgb1                     ) 
     );
 
     assign line_data_in = {mouse_rgb1, frame_start_d2_reg};
