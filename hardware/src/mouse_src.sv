@@ -17,7 +17,7 @@ module mouse_src
     input  logic [ADDR-1:0]     addr_w,
     input  logic [CD-1:0]       pixel_in,
 
-    output logic [ADDR-1:0]     mouse_rgb
+    output logic [CD-1:0]       mouse_rgb
 );
     
     localparam H_SIZE = 32; // horizontal size of sprite
@@ -58,5 +58,7 @@ module mouse_src
     begin
         out_rgb_d1_reg <= out_rgb;
     end
+
+    assign mouse_rgb = out_rgb_d1_reg;
 
 endmodule

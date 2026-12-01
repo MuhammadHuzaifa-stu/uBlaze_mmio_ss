@@ -87,4 +87,8 @@ module vga_mouse_sprite_core
         end
     end
 
+    // chroma key blending and multiplexing
+    assign chrom_rgb = (mouse_rgb != KEY_COLOR) ? mouse_rgb : si_rgb;
+    assign so_rgb    = (bypass_reg) ? si_rgb : chrom_rgb;
+
 endmodule
