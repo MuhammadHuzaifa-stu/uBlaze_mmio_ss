@@ -179,7 +179,21 @@ module video_sys_daisy
         .so_rgb  ( ghost_rgb3                     ) 
     );
 
-    // ToDo: Add osd core
+    vga_osd_core # (
+        .VIDEO_REG_DWIDTH ( DATA_WIDTH ),
+        .KEY_COLOR        ( KEY_COLOR  )
+    ) v2_vga_osd_core (
+        .clk     ( clk_sys                      ),
+        .arst_n  ( arst_n                       ),
+        .x       ( x                            ),
+        .y       ( y                            ),
+        .cs      ( slot_cs_array       [V2_OSD] ),
+        .write   ( slot_mem_wr_array   [V2_OSD] ),
+        .addr    ( slot_reg_addr_array [V2_OSD] ),
+        .wr_data ( slot_wr_data_array  [V2_OSD] ),
+        .si_rgb  ( ghost_rgb3                   ),
+        .so_rgb  ( osd_rgb2                     ) 
+    );
 
     vga_mouse_sprite_core # (
         .ADDR_WIDTH       ( 10         ), // mouse sprite is of size 32x32 -> 2^5 x 2^5
