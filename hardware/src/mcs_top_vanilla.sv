@@ -1,6 +1,8 @@
 module mcs_top_vanilla 
     import mcs_io_pkg::BRIDGE_BASE;
     import mcs_io_pkg::SPI_SLAVES;
+
+    import display_pkg::VRAM_DW;
 # (
     localparam NUM_SW     = 16,
     localparam NUM_LED    = 6
@@ -23,7 +25,16 @@ module mcs_top_vanilla
     output logic [SPI_SLAVES-1:0] ss_n,
     // I2C
     output tri                    scl,
-    inout  tri                    sda
+    inout  tri                    sda,
+    // HDMI
+    output logic                  hdmi_clk_p, 
+    output logic                  hdmi_clk_n,
+    output logic                  hdmi_data0_p, 
+    output logic                  hdmi_data0_n,
+    output logic                  hdmi_data1_p, 
+    output logic                  hdmi_data1_n,
+    output logic                  hdmi_data2_p, 
+    output logic                  hdmi_data2_n
 );
 
     localparam ADDR_WIDTH  = 32;
@@ -31,7 +42,9 @@ module mcs_top_vanilla
     localparam BYTE_EN     = DATA_WIDTH / 8;
     localparam MMIO_ADDR_W = 21;
 
-    logic                   clk;
+    logic                   clk;     // 100MHz -> system clock
+    logic                   clk_125; // 125MHz -> for OSERDES - DDR
+    logic                   clk_25;  //  25MHz -> for TMDs + line_buffer and vga_controller -> pixel rate
     logic                   arst_n_in;
     logic                   arst_n;
     logic                   locked;
@@ -48,6 +61,7 @@ module mcs_top_vanilla
     logic                   IO_0_ready;
 
     // Fpro bus
+    logic                   fp_video_cs;
     logic                   fp_mmio_cs;
     logic                   fp_wr;
     logic                   fp_rd;
@@ -91,11 +105,13 @@ module mcs_top_vanilla
 
     // clocking wizard
     clock_wrapper u_clock_gen (
-        .CLK_IN1_D_0_clk_n ( sys_clk_n  ),
-        .CLK_IN1_D_0_clk_p ( sys_clk_p  ),
-        .clk_out1_0        ( clk        ),
-        .locked_0          ( locked     ),
-        .resetn_0          ( sys_rstn   )
+        .CLK_IN1_D_0_clk_n ( sys_clk_n ),
+        .CLK_IN1_D_0_clk_p ( sys_clk_p ),
+        .clk_100mhz        ( clk       ),
+        .clk_125mhz        ( clk_125   ),
+        .clk_25mhz         ( clk_25    ),
+        .locked_0          ( locked    ),
+        .resetn_0          ( sys_rstn  ) 
     );
 
     // uBlaze_MCS
@@ -129,7 +145,7 @@ module mcs_top_vanilla
         .IO_0_read_data    ( IO_0_read_data    ),
         .IO_0_ready        ( IO_0_ready        ),
         // Fpro bus
-        .fp_video_cs       (                   ), // TODO: support video in the future
+        .fp_video_cs       ( fp_video_cs       ),
         .fp_mmio_cs        ( fp_mmio_cs        ),
         .fp_wr             ( fp_wr             ),
         .fp_rd             ( fp_rd             ),
@@ -170,6 +186,32 @@ module mcs_top_vanilla
         // I2C
         .scl        ( scl         ),
         .sda        ( sda         )
+    );
+
+    // fpro video subsystem
+    video_sys_top # (
+        .VRAM_DW    ( VRAM_DW     ), // frame buffer data width
+        .ADDR_WIDTH ( MMIO_ADDR_W ),
+        .DATA_WIDTH ( DATA_WIDTH  )
+    ) u_video_unit (
+        .clk_100mhz    ( clk          ),
+        .clk_125mhz    ( clk_125      ),
+        .clk_25mhz     ( clk_25       ),
+        .arst_n        ( arst_n       ),
+        // fpro bus
+        .video_cs      ( fp_video_cs  ),
+        .video_wr      ( fp_wr        ),
+        .video_addr    ( fp_addr      ),
+        .video_wr_data ( fp_wr_data   ),
+        // output hdmi
+        .hdmi_clk_p    ( hdmi_clk_p   ), // differential clock 
+        .hdmi_clk_n    ( hdmi_clk_n   ),
+        .hdmi_data0_p  ( hdmi_data0_p ), // Blue  + syncs 
+        .hdmi_data0_n  ( hdmi_data0_n ),
+        .hdmi_data1_p  ( hdmi_data1_p ), // Green 
+        .hdmi_data1_n  ( hdmi_data1_n ),
+        .hdmi_data2_p  ( hdmi_data2_p ), // Red 
+        .hdmi_data2_n  ( hdmi_data2_n ) 
     );
 
 endmodule

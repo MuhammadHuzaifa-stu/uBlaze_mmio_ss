@@ -5,16 +5,16 @@ module video_sys_daisy
     import display_pkg::HD;
     import display_pkg::VD;
 
-    import mcs_pkg::NUM_VIDEO_SLOTS;
-    import mcs_pkg::VIDEO_SLOT_REG;
-    import mcs_pkg::V0_SYNC;
-    import mcs_pkg::V1_MOUSE;
-    import mcs_pkg::V2_OSD;
-    import mcs_pkg::V3_GHOST;
-    import mcs_pkg::V4_USER4;
-    import mcs_pkg::V5_USER5;
-    import mcs_pkg::V6_GRAY;
-    import mcs_pkg::V7_BAR;
+    import mcs_io_pkg::NUM_VIDEO_SLOTS;
+    import mcs_io_pkg::VIDEO_SLOT_REG;
+    import mcs_io_pkg::V0_SYNC;
+    import mcs_io_pkg::V1_MOUSE;
+    import mcs_io_pkg::V2_OSD;
+    import mcs_io_pkg::V3_GHOST;
+    import mcs_io_pkg::V4_USER4;
+    import mcs_io_pkg::V5_USER5;
+    import mcs_io_pkg::V6_GRAY;
+    import mcs_io_pkg::V7_BAR;
 
 # (
     parameter VRAM_DW    = 9, // frame buffer data width
@@ -30,6 +30,7 @@ module video_sys_daisy
     input  logic  [ADDR_WIDTH-1:0] video_addr,
     input  logic  [DATA_WIDTH-1:0] video_wr_data,
     // to vga monitor
+    output logic                   video_is_on,
     output logic                   vsync,
     output logic                   hsync,
     output logic  [CD-1:0]         rgb
@@ -217,19 +218,20 @@ module video_sys_daisy
     vga_sync_core # (
         .VIDEO_DATA_WIDTH (DATA_WIDTH)
     ) v0_vga_sync_core (
-        .clk_sys  ( clk_sys                       ),
-        .clk_25m  ( clk_25m                       ),
-        .arst_n   ( arst_n                        ),
-        .cs       ( slot_cs_array       [V0_SYNC] ),
-        .write    ( slot_mem_wr_array   [V0_SYNC] ), 
-        .addr     ( slot_reg_addr_array [V0_SYNC] ),
-        .wr_data  ( slot_wr_data_array  [V0_SYNC] ),
-        .si_data  ( line_data_in                  ),
-        .si_valid ( inc_d2_reg                    ),
-        .si_ready ( inc                           ),
-        .hsync    ( hsync                         ),
-        .vsync    ( vsync                         ),
-        .rgb      ( rgb                           ) 
+        .clk_sys     ( clk_sys                       ),
+        .clk_25m     ( clk_25m                       ),
+        .arst_n      ( arst_n                        ),
+        .cs          ( slot_cs_array       [V0_SYNC] ),
+        .write       ( slot_mem_wr_array   [V0_SYNC] ), 
+        .addr        ( slot_reg_addr_array [V0_SYNC] ),
+        .wr_data     ( slot_wr_data_array  [V0_SYNC] ),
+        .si_data     ( line_data_in                  ),
+        .si_valid    ( inc_d2_reg                    ),
+        .si_ready    ( inc                           ),
+        .video_is_on ( video_is_on                   ),
+        .hsync       ( hsync                         ),
+        .vsync       ( vsync                         ),
+        .rgb         ( rgb                           ) 
     );
 
     // 2 stage delay line for start signal

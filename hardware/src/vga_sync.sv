@@ -21,6 +21,7 @@ module vga_sync
     input  logic          vga_si_valid,
     output logic          vga_si_ready,
     // to vga monitor
+    output logic          video_is_on,
     output logic          hsync,
     output logic          vsync,
     output logic [CD-1:0] rgb
@@ -46,6 +47,7 @@ module vga_sync
     logic                  vsync_reg;
 
     logic                  video_on_i;
+    logic                  video_on_reg;
     logic                  scan_end;
     logic [CD-1:0]         rgb_reg;
     logic                  vga_si_ready_i;
@@ -83,6 +85,7 @@ module vga_sync
     begin
         vsync_reg    <= vsync_i;
         hsync_reg    <= hsync_i;
+        video_on_reg <= video_on_i;
         if (video_on_i)
         begin
             rgb_reg <= vga_st_in_color;
@@ -151,5 +154,6 @@ module vga_sync
     assign vsync        = vsync_reg;
     assign rgb          = rgb_reg;
     assign vga_si_ready = vga_si_ready_i;
+    assign video_is_on  = video_on_reg;
 
 endmodule

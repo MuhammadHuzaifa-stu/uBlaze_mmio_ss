@@ -17,6 +17,7 @@ module vga_sync_core
     input  logic                        si_valid,
     output logic                        si_ready,
     // to vga monitor
+    output logic                        video_is_on,
     output logic                        hsync,
     output logic                        vsync,
     output logic [CD-1:0]               rgb
@@ -50,6 +51,7 @@ module vga_sync_core
         .vga_si_valid   (line_so_valid),
         .vga_si_ready   (vga_si_ready ),
         // to vga monitor
+        .video_is_on    (video_is_on  ),
         .hsync          (hsync        ),
         .vsync          (vsync        ),
         .rgb            (rgb          )
