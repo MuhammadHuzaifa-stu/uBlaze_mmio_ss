@@ -26,6 +26,7 @@ module vga_mouse_sprite_core
     
     logic                wr_en;
     logic                wr_ram;
+    logic                wr_reg;
     logic                wr_bypass;
     logic                wr_x0;
     logic                wr_y0;
