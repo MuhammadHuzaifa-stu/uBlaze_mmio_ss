@@ -1,6 +1,6 @@
 module vga_dummy_core
     import display_pkg::CD;
-    import mcs_pkg::VIDEO_SLOT_REG;
+    import mcs_io_pkg::VIDEO_SLOT_REG;
 #(
     parameter  VIDEO_DATA_WIDTH = 32
 )(
