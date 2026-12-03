@@ -46,7 +46,7 @@ module video_sys_top
         .VRAM_DW    ( VRAM_DW    ), // frame buffer data width
         .ADDR_WIDTH ( ADDR_WIDTH ),
         .DATA_WIDTH ( DATA_WIDTH )
-    ) (
+    ) u_video_sys_daisy (
         .clk_sys       ( clk_100mhz    ),
         .clk_25m       ( clk_25mhz     ),
         .arst_n        ( arst_n        ),

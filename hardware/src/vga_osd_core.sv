@@ -3,7 +3,7 @@ module vga_osd_core
     import display_pkg::HT; 
     import display_pkg::VT;
 
-    import mcs_pk::VIDEO_SLOT_REG;
+    import mcs_io_pkg::VIDEO_SLOT_REG;
 #(
     parameter VIDEO_REG_DWIDTH = 32,
     parameter KEY_COLOR        = 0
@@ -24,7 +24,7 @@ module vga_osd_core
 );
     
     logic                wr_en;
-    logic                wr_reg
+    logic                wr_reg;
     logic                wr_bypass;
     logic                wr_fg_color;
     logic                wr_bg_color;
@@ -41,8 +41,8 @@ module vga_osd_core
     assign wr_reg       =  addr[13] & wr_en;
 
     assign wr_bypass    = wr_reg & (addr[1:0] == 2'b00);
-    assign fg_color_reg = wr_reg & (addr[1:0] == 2'b01);
-    assign bg_color_reg = wr_reg & (addr[1:0] == 2'b10);
+    assign wr_fg_color  = wr_reg & (addr[1:0] == 2'b01);
+    assign wr_bg_color  = wr_reg & (addr[1:0] == 2'b10);
 
     osd_src # (
         .KEY_COLOR (KEY_COLOR)

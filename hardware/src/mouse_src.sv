@@ -44,8 +44,8 @@ module mouse_src
         .dout   ( full_rgb ) 
     );
 
-    assign xr     = $signed({1'b0, x}) - $signal({1'b0, x0});
-    assign yr     = $signed({1'b0, y}) - $signal({1'b0, y0});
+    assign xr     = $signed({1'b0, x}) - $signed({1'b0, x0});
+    assign yr     = $signed({1'b0, y}) - $signed({1'b0, y0});
     
     assign addr_r = {yr[4:0], xr[4:0]};
 

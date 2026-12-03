@@ -42,3 +42,12 @@ set_property -dict {PACKAGE_PIN AB18 IOSTANDARD LVCMOS33} [get_ports miso]
 
 set_property -dict {PACKAGE_PIN N13 IOSTANDARD LVCMOS33} [get_ports scl] 
 set_property -dict {PACKAGE_PIN N14 IOSTANDARD LVCMOS33} [get_ports sda] 
+
+set_property -dict {PACKAGE_PIN Y18  IOSTANDARD TMDS_33} [get_ports hdmi_clk_p]
+set_property -dict {PACKAGE_PIN Y19  IOSTANDARD TMDS_33} [get_ports hdmi_clk_n]
+set_property -dict {PACKAGE_PIN V18  IOSTANDARD TMDS_33} [get_ports hdmi_data0_p]
+set_property -dict {PACKAGE_PIN V19  IOSTANDARD TMDS_33} [get_ports hdmi_data0_n]
+set_property -dict {PACKAGE_PIN AA19 IOSTANDARD TMDS_33} [get_ports hdmi_data1_p]
+set_property -dict {PACKAGE_PIN AB20 IOSTANDARD TMDS_33} [get_ports hdmi_data1_n]
+set_property -dict {PACKAGE_PIN V17  IOSTANDARD TMDS_33} [get_ports hdmi_data2_p]
+set_property -dict {PACKAGE_PIN W17  IOSTANDARD TMDS_33} [get_ports hdmi_data2_n]

@@ -29,10 +29,10 @@ module bram_fifo_fpro
         .ALMOST_FULL_OFFSET     ( 9'h08     ),
         .DATA_WIDTH             ( DW        ),
         .DEVICE                 ( "7SERIES" ),
-        .FIFO_SIZE              ( "18kb"    ),
+        .FIFO_SIZE              ( "18Kb"    ),
         .FIRST_WORD_FALL_THROUGH( "TRUE"    )
     ) bram_fifo_unit (
-        .RST         ( arst_n       ),
+        .RST         ( ~arst_n      ),
         // READ PORT
         .RDCLK       ( clk_rd       ),
         .DO          ( rd_data      ),

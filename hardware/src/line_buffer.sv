@@ -52,6 +52,6 @@ module line_buffer
     assign fifo_wr_en  = si_valid;
     assign si_ready    = ~almost_full;
     assign so_valid    = ~empty;
-    assign fifo_rd_ack = so_ready;
+    assign fifo_rd_ack = so_ready & ~empty;
 
 endmodule

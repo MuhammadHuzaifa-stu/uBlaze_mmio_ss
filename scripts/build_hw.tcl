@@ -114,7 +114,11 @@ if {[catch {
             if {[llength [get_files -quiet $f]] == 0} {
                 add_files -fileset sources_1 $f
             }
-            set_property file_type SystemVerilog [get_files $f]
+            if {[string match -nocase *.txt $f] || [string match -nocase *.mem $f]} {
+                set_property file_type {Memory Initialization Files} [get_files $f]
+            } else {
+                set_property file_type SystemVerilog [get_files $f]
+            }
         }
     }
     set_property include_dirs $inc_dirs [get_filesets sources_1]

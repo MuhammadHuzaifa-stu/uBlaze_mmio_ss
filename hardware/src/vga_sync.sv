@@ -18,7 +18,7 @@ module vga_sync
     input  logic          arst_n,
     // stream input 
     input  logic [CD:0]   vga_si_data, // color + start
-    input  logic          vga_si_valid,
+    input  logic          vga_si_valid, // ToDo: Unsued
     output logic          vga_si_ready,
     // to vga monitor
     output logic          video_is_on,
@@ -105,7 +105,7 @@ module vga_sync
         end
         else
         begin
-            CD <= NS;
+            CS <= NS;
         end
     end
 

@@ -1,7 +1,5 @@
 module video_sys_daisy 
     import display_pkg::CD;
-    import display_pkg::HT;
-    import display_pkg::VT;
     import display_pkg::HD;
     import display_pkg::VD;
 
@@ -52,8 +50,8 @@ module video_sys_daisy
     // frame counter
     logic                       inc;
     logic                       frame_start;
-    logic [$clog2(HT):0]        x;
-    logic [$clog2(VT):0]        y;
+    logic [$clog2(HD):0]        x;
+    logic [$clog2(VD):0]        y;
     // delay line 
     logic                       frame_start_d1_reg;
     logic                       frame_start_d2_reg;
@@ -109,7 +107,8 @@ module video_sys_daisy
 
     // ToDo: complete frame_buffer core
     frame_buffer_core # (
-        .VIDEO_DATA_WIDTH ( DATA_WIDTH )
+        .VIDEO_DATA_WIDTH ( DATA_WIDTH     ),
+        .ADDR_WIDTH       ( ADDR_WIDTH - 1 )
     ) u_frame_buffer (
         .clk     ( clk_sys       ),
         .arst_n  ( arst_n        ),
@@ -164,7 +163,7 @@ module video_sys_daisy
 
     vga_dummy_core # (
         .VIDEO_DATA_WIDTH (DATA_WIDTH)
-    ) v5_vga_dummy_core (
+    ) v4_vga_dummy_core (
         .clk     ( clk_sys                        ),
         .arst_n  ( arst_n                         ),
         .cs      ( slot_cs_array       [V4_USER4] ),
@@ -208,7 +207,7 @@ module video_sys_daisy
         .so_rgb  ( osd_rgb2                     ) 
     );
 
-    vga_mouse_sprite_core # (
+    vga_sprite_mouse_core # (
         .ADDR_WIDTH       ( 10         ), // mouse sprite is of size 32x32 -> 2^5 x 2^5
         .VIDEO_REG_DWIDTH ( DATA_WIDTH ),
         .KEY_COLOR        ( KEY_COLOR  )

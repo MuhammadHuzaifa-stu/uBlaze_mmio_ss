@@ -1,6 +1,6 @@
 module vga_sync_core 
     import display_pkg::CD;
-    import mcs_pk::VIDEO_SLOT_REG;
+    import mcs_io_pkg::VIDEO_SLOT_REG;
 # (
     parameter  VIDEO_DATA_WIDTH = 32
 ) (
@@ -8,10 +8,10 @@ module vga_sync_core
     input  logic                        clk_25m,
     input  logic                        arst_n,
     // video slot interface
-    input  logic                        cs,
-    input  logic                        write, 
-    input  logic [VIDEO_SLOT_REG-1:0]   addr,
-    input  logic [VIDEO_DATA_WIDTH-1:0] wr_data,
+    input  logic                        cs,       // ToDo: reserved
+    input  logic                        write,    // ToDo: reserved
+    input  logic [VIDEO_SLOT_REG-1:0]   addr,     // ToDo: reserved
+    input  logic [VIDEO_DATA_WIDTH-1:0] wr_data,  // ToDo: reserved
 
     input  logic [CD:0]                 si_data,
     input  logic                        si_valid,

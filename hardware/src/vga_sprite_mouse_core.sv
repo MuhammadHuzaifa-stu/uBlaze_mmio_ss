@@ -1,9 +1,9 @@
-module vga_mouse_sprite_core 
+module vga_sprite_mouse_core 
     import display_pkg::CD; 
     import display_pkg::HT; 
     import display_pkg::VT;
 
-    import mcs_pk::VIDEO_SLOT_REG;
+    import mcs_io_pkg::VIDEO_SLOT_REG;
 #(
     parameter ADDR_WIDTH       = 10,
     parameter VIDEO_REG_DWIDTH = 32,
@@ -50,7 +50,7 @@ module vga_mouse_sprite_core
     mouse_src # (
         .ADDR      ( ADDR_WIDTH ),
         .KEY_COLOR ( KEY_COLOR  ) 
-    ) (
+    ) u_mouse_src (
         .clk       ( clk                  ),
         .x         ( x                    ), // x and y coordinate
         .y         ( y                    ), // x and y coordinate

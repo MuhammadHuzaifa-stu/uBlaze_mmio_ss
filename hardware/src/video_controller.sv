@@ -1,6 +1,6 @@
 module video_controller 
     import mcs_io_pkg::NUM_VIDEO_SLOTS;
-    import mcs_io_pkg::NUM_SLOT_REGS;
+    import mcs_io_pkg::VIDEO_SLOT_REG;
     import mcs_io_pkg::FRAME_ADDR_WIDTH;
 #(
     parameter  VIDEO_ADDR_WIDTH = 21,

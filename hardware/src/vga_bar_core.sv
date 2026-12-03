@@ -29,11 +29,11 @@ module vga_bar_core
     assign so_rgb = bypass_reg ? si_rgb : bar_rgb;
 
     bar_src u_bar_src (
-        .clk    ( clk    ),
-        .arst_n ( arst_n ),
-        .x      ( x      ),
-        .y      ( y      ),
-        .rgb    ( bar    ) 
+        .clk    ( clk     ),
+        .arst_n ( arst_n  ),
+        .x      ( x       ),
+        .y      ( y       ),
+        .rgb    ( bar_rgb ) 
     );
 
     always_ff @( posedge clk or negedge arst_n ) 
