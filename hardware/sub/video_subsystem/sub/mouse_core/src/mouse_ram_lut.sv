@@ -1,7 +1,6 @@
-module ghost_ram_lut #(
-    parameter DATA_WIDTH = 2, // there are only 4 colors in the ghost image
-    parameter ADDR_WIDTH = 10 // ghost is of 16x16 square -> 2^4 x 2^4 = 2^8
-                              // but there are 4 such images so 4 x 2^8 = 2^10
+module mouse_ram_lut #(
+    parameter DATA_WIDTH = 12,
+    parameter ADDR_WIDTH = 10
 ) (
     input  logic                  clk,
 
@@ -18,7 +17,7 @@ module ghost_ram_lut #(
 
     // for initial values of ram
     initial begin
-        $readmemh("ghost_bitmap.txt", ram);
+        $readmemh("../mouse_pointer.txt", ram);
     end
 
     always_ff @( posedge clk ) 

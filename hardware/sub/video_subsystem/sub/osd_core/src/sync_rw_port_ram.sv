@@ -17,7 +17,7 @@ module sync_rw_port_ram #(
 
     // for initial values of ram
     initial begin
-        $readmemh("text_bitmap.txt", ram);
+        $readmemh("../text_bitmap.txt", ram);
     end
 
     always_ff @( posedge clk ) 

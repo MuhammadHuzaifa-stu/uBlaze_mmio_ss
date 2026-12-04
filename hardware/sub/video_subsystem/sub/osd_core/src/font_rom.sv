@@ -11,7 +11,7 @@ module font_rom #(
     logic [DATA_WIDTH-1:0] data_reg;
 
     initial begin
-        $readmemb("font.txt", rom);
+        $readmemb("../font.txt", rom);
     end
 
     always_ff @( posedge clk ) 

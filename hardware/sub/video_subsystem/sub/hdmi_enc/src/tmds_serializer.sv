@@ -17,7 +17,7 @@ module tmds_serializer
     // MASTER: handles bits [7:0]
     OSERDESE2 #(
         .DATA_RATE_OQ   ("DDR"        ),  // DDR = use both edges of CLK
-        .DATA_RATE_TQ   ("DDR"        ),  // tristate not used, doesn't matter
+        .DATA_RATE_TQ   ("SDR"        ),  // tristate not used, doesn't matter
         .DATA_WIDTH     (10           ),  // 10-bit TMDS word
         .SERDES_MODE    ("MASTER"     ),  // this instance is master
         .TRISTATE_WIDTH (1            ),  // not using tristate
@@ -69,7 +69,7 @@ module tmds_serializer
     //------------------------------------------------------
     OSERDESE2 #(
         .DATA_RATE_OQ   ("DDR"        ),
-        .DATA_RATE_TQ   ("DDR"        ),
+        .DATA_RATE_TQ   ("SDR"        ),
         .DATA_WIDTH     (10           ),
         .SERDES_MODE    ("SLAVE"      ),  // this instance is slave
         .TRISTATE_WIDTH (1            ),
