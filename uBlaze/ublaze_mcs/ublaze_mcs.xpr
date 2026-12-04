@@ -99,112 +99,112 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/bar_src.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/bar_core/src/bar_src.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/baud_gen.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/uart/src/baud_gen.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/bram_fifo_fpro.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/sync_core/src/bram_fifo_fpro.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/fifo.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/uart/src/fifo.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/fifo_ctrl.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/uart/src/fifo_ctrl.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/font_rom.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/osd_core/src/font_rom.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/frame_buffer_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/frame_buffer_core/src/frame_buffer_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/frame_counter.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/src/frame_counter.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/ghost_ram_lut.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/ghost_core/src/ghost_ram_lut.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/ghost_src.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/ghost_core/src/ghost_src.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/gpi.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/gpi/src/gpi.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/gpo.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/gpo/src/gpo.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/i2c_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/i2c/src/i2c_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/i2c_master.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/i2c/src/i2c_master.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/io_pwm_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/pwm/src/io_pwm_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/line_buffer.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/sync_core/src/line_buffer.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -225,70 +225,70 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/mmio_controller.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/src/mmio_controller.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/mmio_sys_vanilla.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/src/mmio_sys_vanilla.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/mouse_ram_lut.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/mouse_core/src/mouse_ram_lut.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/mouse_src.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/mouse_core/src/mouse_src.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/osd_src.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/osd_core/src/osd_src.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/register_file.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/uart/src/register_file.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/rgb2gray.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/rgb2gray_core/src/rgb2gray.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/rgb2gray_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/rgb2gray_core/src/rgb2gray_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/spi.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/spi/src/spi.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/spi_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/spi/src/spi_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -302,126 +302,126 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/sync_rw_port_ram.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/osd_core/src/sync_rw_port_ram.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/timer.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/timer/src/timer.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/tmds_encoder_dvi.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/hdmi_enc/src/tmds_encoder_dvi.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/tmds_serializer.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/hdmi_enc/src/tmds_serializer.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/uart.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/uart/src/uart.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/uart_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/uart/src/uart_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/uart_rx.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/uart/src/uart_rx.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/uart_tx.sv">
+      <File Path="$PPRDIR/../../hardware/sub/mmio_subsystem/sub/uart/src/uart_tx.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/vga_bar_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/bar_core/src/vga_bar_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/vga_dummy_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/src/vga_dummy_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/vga_osd_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/osd_core/src/vga_osd_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/vga_sprite_ghost_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/ghost_core/src/vga_sprite_ghost_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/vga_sprite_mouse_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/mouse_core/src/vga_sprite_mouse_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/vga_sync.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/sync_core/src/vga_sync.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/vga_sync_core.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/sync_core/src/vga_sync_core.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/video_controller.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/src/video_controller.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/video_sys_daisy.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/src/video_sys_daisy.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/video_sys_top.sv">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/src/video_sys_top.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -435,30 +435,26 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/ghost_bitmap.txt">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/ghost_core/ghost_bitmap.txt">
         <FileInfo SFType="MIF">
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/font.txt">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/mouse_core/mouse_pointer.txt">
         <FileInfo SFType="MIF">
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/text_bitmap.txt">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/osd_core/font.txt">
         <FileInfo SFType="MIF">
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../hardware/src/mouse_pointer.txt">
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/osd_core/text_bitmap.txt">
         <FileInfo SFType="MIF">
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
@@ -466,7 +462,6 @@
       <Config>
         <Option Name="DesignMode" Val="RTL"/>
         <Option Name="TopModule" Val="mcs_top_vanilla"/>
-        <Option Name="VerilogDir" Val="$PPRDIR/../../hardware/include"/>
       </Config>
     </FileSet>
     <FileSet Name="constrs_1" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1">

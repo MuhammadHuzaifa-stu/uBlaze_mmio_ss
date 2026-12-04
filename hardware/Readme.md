@@ -37,3 +37,20 @@ The system utilizes a "Vanilla" configuration, providing essential peripherals c
     ├── uart_tx.sv/rx.sv    # Low-level UART transmission logic
     ├── fifo_ctrl.sv        # Buffer management for UART/Data streams
     └── register_file.sv    # Internal storage for complex peripherals
+
+
+
+
+
+
+This README may be outdated but this comment holds:
+
+Testbench example
+
+tb/osd/flist_tb.f
+
+-F ../../hardware/flist_pkg.f
+-F ../../hardware/sub/video_subsystem/sub/osd_core/flist_osd.f
+tb_osd.sv
+
+further confirm if prompted

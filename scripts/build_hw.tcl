@@ -8,6 +8,7 @@ set jobs 8
 set script_dir [file dirname [file normalize [info script]]]
 set root       [file dirname $script_dir]
 set build_dir  $root/build
+set hw_dir     $root/hardware
 set xpr        $root/uBlaze/ublaze_mcs/ublaze_mcs.xpr
 set top        mcs_top_vanilla
 file mkdir $build_dir
@@ -31,6 +32,8 @@ proc fail {msg} {
     catch {close_project}
     exit 1
 }
+
+source $script_dir/flist.tcl
 
 # Run a stage only if needed. Returns 1 if it actually ran, 0 if skipped.
 #   done    : glob matching the run STATUS when the wanted stage is finished
@@ -64,11 +67,37 @@ proc run_and_check {run jobs done {to_step ""}} {
 if {[catch {
 
     if {![file exists $xpr]} { fail "Project not found: $xpr" }
+
+    # Parse the flist tree first so a bad flist fails before Vivado does any work
+    set fl [fl::load $hw_dir/flist.f $root]
+    set srcs [dict get $fl srcs]
+    set data [dict get $fl data]
+    set incs [dict get $fl incs]
+    set defs [dict get $fl defs]
+    puts "INFO: flist resolved: [llength $srcs] sources, [llength $data] data files, [llength $incs] incdirs, [llength $defs] defines"
+
+    # Dump what was resolved (handy for diffing against what Vivado compiled)
+    set mf [open $build_dir/flist_resolved.txt w]
+    foreach f $srcs { puts $mf "SRC  $f" }
+    foreach f $data { puts $mf "DATA $f" }
+    foreach f $incs { puts $mf "INC  $f" }
+    foreach f $defs { puts $mf "DEF  $f" }
+    close $mf
+
     open_project $xpr
 
-    # Drop HDL entries whose files no longer exist (old chu_*.sv etc.)
+    # Drop HDL/data entries that are missing on disk, or that live under hardware/
+    # but are no longer listed in the flist tree (moved/deprecated files).
+    set wanted [dict create]
+    foreach f [concat $srcs $data] { dict set wanted $f 1 }
+    set hw_prefix "$hw_dir/"
     foreach f [get_files -quiet -of_objects [get_filesets sources_1]] {
-        if {[lsearch -exact {.sv .v .vh .svh .vhd} [file extension $f]] >= 0 && ![file exists $f]} {
+        set nf  [file normalize $f]
+        set ext [string tolower [file extension $nf]]
+        if {[lsearch -exact {.sv .v .vh .svh .vhd .txt .mem} $ext] < 0} { continue }
+        set orphan [expr {[string equal -length [string length $hw_prefix] $hw_prefix $nf]
+                          && ![dict exists $wanted $nf]}]
+        if {![file exists $nf] || $orphan} {
             puts "INFO: removing stale source entry $f"
             remove_files -quiet $f
         }
@@ -89,39 +118,33 @@ if {[catch {
     }
 
     # Constraints (skip if already in the project)
-    set xdc [file normalize $root/hardware/constraints.xdc]
+    set xdc [file normalize $hw_dir/constraints.xdc]
     if {![file exists $xdc]} { fail "Missing constraints: $xdc" }
     if {[llength [get_files -quiet -of_objects [get_filesets constrs_1] $xdc]] == 0} {
         add_files -fileset constrs_1 $xdc
     }
 
-    # Sources from flist.f (paths relative to hardware/)
-    set hw_dir [file normalize $root/hardware]
-    set fp [open $hw_dir/flist.f r]
-    set lines [split [read $fp] "\n"]
-    close $fp
-
-    set inc_dirs {}
-    foreach line $lines {
-        set line [string trim $line]
-        if {$line eq "" || [string match "//*" $line] || [string match "#*" $line]} { continue }
-
-        if {[string match "+incdir+*" $line]} {
-            lappend inc_dirs [file normalize $hw_dir/[string range $line 8 end]]
-        } else {
-            set f [file normalize $hw_dir/$line]
-            if {![file exists $f]} { fail "flist.f references missing file: $line" }
-            if {[llength [get_files -quiet $f]] == 0} {
-                add_files -fileset sources_1 $f
-            }
-            if {[string match -nocase *.txt $f] || [string match -nocase *.mem $f]} {
-                set_property file_type {Memory Initialization Files} [get_files $f]
-            } else {
-                set_property file_type SystemVerilog [get_files $f]
-            }
-        }
+    # HDL sources + data files from the flist tree
+    set new {}
+    foreach f [concat $srcs $data] {
+        if {[llength [get_files -quiet $f]] == 0} { lappend new $f }
     }
-    set_property include_dirs $inc_dirs [get_filesets sources_1]
+    if {[llength $new] > 0} { add_files -norecurse -fileset sources_1 $new }
+
+    foreach f $srcs {
+        switch -- [string tolower [file extension $f]] {
+            .sv        { set ft SystemVerilog }
+            .v         { set ft Verilog }
+            default    { set ft VHDL }
+        }
+        set_property file_type $ft [get_files $f]
+    }
+    foreach f $data {
+        set_property file_type {Memory Initialization Files} [get_files $f]
+    }
+
+    set_property include_dirs $incs [get_filesets sources_1]
+    if {[llength $defs] > 0} { set_property verilog_define $defs [get_filesets sources_1] }
 
     set_property top $top [get_filesets sources_1]
     update_compile_order -fileset sources_1

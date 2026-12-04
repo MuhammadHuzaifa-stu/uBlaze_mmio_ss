@@ -9,9 +9,13 @@ WS    := vitis_ws
 APP   := mmio_ss_test
 
 # ---- hardware
-HW_SRCS := $(shell sed -n 's|^\./\(.*\.sv\)$$|hardware/\1|p' hardware/flist.f) \
-           hardware/flist.f hardware/constraints.xdc \
-           scripts/build_hw.tcl
+# Every HDL / data / flist / constraint file under hardware/ (any depth), skipping any
+# directory named "deprecated", plus the build scripts. Files not referenced by the
+# flist tree also count, which only costs an occasional extra rebuild.
+HW_SRCS := $(shell find hardware -type d -name deprecated -prune -o \
+                -type f \( -name '*.sv' -o -name '*.v' -o -name '*.txt' \
+                           -o -name '*.f' -o -name '*.xdc' \) -print) \
+           scripts/build_hw.tcl scripts/flist.tcl
 
 SYNTH_DCP := $(RUNS)/synth_1/$(TOP).dcp
 IMPL_DCP  := $(RUNS)/impl_1/$(TOP)_routed.dcp
@@ -24,7 +28,7 @@ SW_SRCS := $(shell find software -type f \( -name '*.c' -o -name '*.cpp' -o -nam
 ELF     := $(WS)/$(APP)/Debug/$(APP).elf
 DL_BIT  := build/download.bit
 
-.PHONY: all hw synthesis implementation bitstream software download program gui clean distclean
+.PHONY: all hw synthesis implementation bitstream software download program gui reports clean distclean
 all hw: bitstream
 
 synthesis:      $(SYNTH_DCP)
