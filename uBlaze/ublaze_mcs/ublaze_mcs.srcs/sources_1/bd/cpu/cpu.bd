@@ -64,7 +64,7 @@
             "value": "1"
           },
           "MEMSIZE": {
-            "value": "131072"
+            "value": "49152"
           },
           "OPTIMIZATION": {
             "value": "0"
