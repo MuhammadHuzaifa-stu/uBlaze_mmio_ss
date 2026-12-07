@@ -16,4 +16,6 @@ package display_pkg;
     localparam VR = 2;   // vertical sync pulse (retrace)
     localparam VT = VD + VF + VB + VR; // 525
 
+    localparam FRAME_BUFF_INW = 9;
+
 endpackage

@@ -105,18 +105,19 @@ module video_sys_daisy
         .frame_end   (             ) 
     );
 
-    // ToDo: complete frame_buffer core
-    frame_buffer_core # (
-        .VIDEO_DATA_WIDTH ( DATA_WIDTH     ),
-        .ADDR_WIDTH       ( ADDR_WIDTH - 1 )
-    ) u_frame_buffer (
+    frame_buffer_core #(
+        .VIDEO_DATA_WIDTH ( DATA_WIDTH   ),
+        .ADDR_WIDTH       ( ADDR_WIDTH-1 )
+    ) u_frame_buffer_unit (
         .clk     ( clk_sys       ),
         .arst_n  ( arst_n        ),
+        .x       ( x             ),
+        .y       ( y             ),
         .cs      ( frame_cs      ),
         .write   ( frame_wr      ),
         .addr    ( frame_addr    ),
         .wr_data ( video_wr_data ),
-        .si_rgb  ( 12'h008       ), // blue screen
+        .si_rgb  ( 12'h008       ), // BLUE screen
         .so_rgb  ( frame_rgb8    ) 
     );
 

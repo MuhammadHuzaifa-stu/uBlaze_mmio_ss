@@ -155,6 +155,20 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/frame_buffer_core/src/frame_palette.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/frame_buffer_core/src/frame_src.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/ghost_core/src/ghost_ram_lut.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -373,6 +387,13 @@
         </FileInfo>
       </File>
       <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/osd_core/src/vga_osd_core.sv">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../../hardware/sub/video_subsystem/sub/frame_buffer_core/src/vga_ram.sv">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
