@@ -22,7 +22,7 @@ module vga_ram #(
     assign data_r = sel_16k_d ? data_r_16k : data_r_64k;
 
     assign we_64k = we & ~addr_w[16];
-    assign we_16k = we &  addr_w[16];
+    assign we_16k = we &  addr_w[16] & ~addr_w[15] & ~addr_w[14]; // to be safe from stray read
 
     sync_rw_port_ram #(
         .DATA_WIDTH ( DW ),
