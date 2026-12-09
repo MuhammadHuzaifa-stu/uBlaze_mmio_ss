@@ -15,11 +15,6 @@ module sync_rw_port_ram #(
     logic [DATA_WIDTH-1:0] ram [0:2**ADDR_WIDTH-1];
     logic [DATA_WIDTH-1:0] data_reg;
 
-    // for initial values of ram
-    initial begin
-        $readmemh("../text_bitmap.txt", ram);
-    end
-
     always_ff @( posedge clk ) 
     begin
         if (w_en)

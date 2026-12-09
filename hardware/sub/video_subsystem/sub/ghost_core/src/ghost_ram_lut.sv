@@ -18,7 +18,7 @@ module ghost_ram_lut #(
 
     // for initial values of ram
     initial begin
-        $readmemh("../ghost_bitmap.txt", ram);
+        $readmemb("../ghost_bitmap.txt", ram);
     end
 
     always_ff @( posedge clk ) 

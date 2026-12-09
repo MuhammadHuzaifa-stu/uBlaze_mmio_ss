@@ -3,4 +3,3 @@
 ./src/osd_src.sv
 ./src/vga_osd_core.sv
 //@data font.txt
-//@data text_bitmap.txt
