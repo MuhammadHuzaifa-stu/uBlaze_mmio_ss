@@ -8,6 +8,8 @@ TOP   := mcs_top_vanilla
 WS    := vitis_ws
 APP   := mmio_ss_test
 
+SW_MAIN ?= main_vanilla_test.cpp
+
 # ---- hardware
 # Every HDL / data / flist / constraint file under hardware/ (any depth), skipping any
 # directory named "deprecated", plus the build scripts. Files not referenced by the
@@ -61,7 +63,7 @@ $(XSA): $(BIT)
 $(ELF): $(XSA) $(SW_SRCS) scripts/build_sw.tcl
 	@rm -rf $(WS)
 	@mkdir -p build
-	@set -o pipefail; $(VIVADO_ENV) && xsct scripts/build_sw.tcl 2>&1 | tee build/vitis_sw.log
+	@set -o pipefail; $(VIVADO_ENV) && SW_MAIN="$(SW_MAIN)" xsct scripts/build_sw.tcl 2>&1 | tee build/vitis_sw.log
 
 # ---- merge ELF into the bitstream
 $(DL_BIT): $(BIT) $(ELF)
