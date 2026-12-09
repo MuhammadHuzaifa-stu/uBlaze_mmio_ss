@@ -7,9 +7,9 @@ class SpiCore {
 public:
     enum {
         RD_DATA_REG    = 0,
-        SS_REG         = 4,
-        WRITE_DATA_REG = 8,
-        CTRL_REG       = 12
+        SS_REG         = 1,
+        WRITE_DATA_REG = 2,
+        CTRL_REG       = 3
     };
     enum {
         READY_FIELD   = 0x0100,

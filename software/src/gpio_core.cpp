@@ -32,7 +32,7 @@ uint32_t GpiCore::read() {
 
 int GpiCore::read(int bit_pos) {
     uint32_t rd_data = io_read(base_addr, DATA_REG);
-    return (int bit_read(rd_data, bit_pos));
+    return (int) bit_read(rd_data, bit_pos);
 }
 
 PwmCore::PwmCore(uint32_t core_base_addr) {
@@ -56,7 +56,7 @@ void PwmCore::set_duty(int duty, int channel) {
     } else {
         d = duty;
     }
-    io_write(base_addr, DUTY_REG_BASE + channel * 4, d); // ch * 4 ? -> word address
+    io_write(base_addr, DUTY_REG_BASE + channel, d);
 }
 
 void PwmCore::set_duty(double f, int channel) {

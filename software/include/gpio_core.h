@@ -36,8 +36,8 @@ private:
 class PwmCore {
     // register map
     enum {
-        DVSR_REG      = 0x00, // word address
-        DUTY_REG_BASE = 0x40  // word address
+        DVSR_REG      = 0x00,
+        DUTY_REG_BASE = 0x10 
     };
     enum {
         RESOLUTION_BITS = 10,

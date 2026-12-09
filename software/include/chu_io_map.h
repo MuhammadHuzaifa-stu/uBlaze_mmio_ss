@@ -1,7 +1,7 @@
 #ifndef _CHU_IO_MAP_INCLUDED
 #define _CHU_IO_MAP_INCLUDED
 
-#ifdef __cpluslpus
+#ifdef __cplusplus
 extern "C" {
 #endif
 
@@ -23,7 +23,21 @@ extern "C" {
 #define S9_SPI       9
 #define S10_I2C     10
 
-#ifdef __cpluslpus
+// video slot definition
+#define V0_SYNC  0
+#define V1_MOUSE 1
+#define V2_OSD   2
+#define V3_GHOST 3
+#define V4_USER4 4
+#define V5_USER5 5
+#define V6_GRAY  6
+#define V7_BAR   7
+
+// video frame buffer
+#define FRAME_OFFSET 0x00c00000
+#define FRAME_BASE BRIDGE_BASE + FRAME_OFFSET
+
+#ifdef __cplusplus
 }
 #endif
 

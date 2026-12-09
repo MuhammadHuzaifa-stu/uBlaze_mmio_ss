@@ -6,8 +6,8 @@
 class I2cCore {
     enum {
         DVSR_REG = 0,
-        WR_REG   = 4,
-        RD_REG   = 8
+        WR_REG   = 1,
+        RD_REG   = 2
     };
     // command to I2C controller
     enum {
