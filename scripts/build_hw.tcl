@@ -86,6 +86,11 @@ if {[catch {
 
     open_project $xpr
 
+    # puts "DEBUG: synth_1 status = [get_property STATUS [get_runs synth_1]]"
+    # puts "DEBUG: synth_1 needs refresh = [get_property NEEDS_REFRESH [get_runs synth_1]]"
+    # puts "DEBUG: impl_1 status = [get_property STATUS [get_runs impl_1]]"
+    # puts "DEBUG: impl_1 needs refresh = [get_property NEEDS_REFRESH [get_runs impl_1]]"
+
     # Drop HDL/data entries that are missing on disk, or that live under hardware/
     # but are no longer listed in the flist tree (moved/deprecated files).
     set wanted [dict create]
@@ -116,6 +121,7 @@ if {[catch {
         if {[string match "*/ip/*/bd_*/*.bd" $bd]} { continue }
         generate_target all $bd
     }
+    # puts "DEBUG AFTER BD: [get_property NEEDS_REFRESH [get_runs synth_1]]"
 
     # Constraints (skip if already in the project)
     set xdc [file normalize $hw_dir/constraints.xdc]
@@ -143,13 +149,19 @@ if {[catch {
         set_property file_type {Memory Initialization Files} [get_files $f]
     }
 
-    set_property include_dirs $incs [get_filesets sources_1]
+    # puts "DEBUG BEFORE INCLUDE DIRS: [get_property NEEDS_REFRESH [get_runs synth_1]]"
+    if {[llength $incs] > 0} {
+        set_property include_dirs $incs [get_filesets sources_1]
+    }
+    # puts "DEBUG AFTER INCLUDE DIRS: [get_property NEEDS_REFRESH [get_runs synth_1]]"
     if {[llength $defs] > 0} { set_property verilog_define $defs [get_filesets sources_1] }
 
     set_property top $top [get_filesets sources_1]
     update_compile_order -fileset sources_1
 
     # ------------------------------------------------------------ run
+    # puts "DEBUG BEFORE RUN: synth_1 status = [get_property STATUS [get_runs synth_1]]"
+    # puts "DEBUG BEFORE RUN: synth_1 needs refresh = [get_property NEEDS_REFRESH [get_runs synth_1]]"
     puts "=== Synthesis ==="
     set synth_ran [run_and_check synth_1 $jobs "synth_design Complete*"]
 
