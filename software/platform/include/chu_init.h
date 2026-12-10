@@ -1,7 +1,8 @@
 // library
-#include "chu_io_rw.h"
+#ifndef CHU_INIT_H
+#define CHU_INIT_H
+
 #include "chu_io_map.h"
-#include "timer_core.h"
 #include "uart_core.h"
 
 // mask uart visible by other code
@@ -36,3 +37,5 @@ void debug_on(const char* str, int n1, int n2);
 #define bit_read(data, n) (((data) >> (n)) & 0x01)
 #define bit_write(data, n, bitvalue) (bitvalue ? bit_set(data, n) : bit_clear(data, n))
 #define bit(n) (1UL << (n))
+
+#endif // CHU_INIT_H

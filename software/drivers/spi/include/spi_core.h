@@ -1,7 +1,7 @@
 #ifndef _SPI_CORE_H_INCLUDED
 #define _SPI_CORE_H_INCLUDED
 
-#include "chu_init.h"
+#include <stdint.h>
 
 class SpiCore {
 public:

@@ -1,6 +1,6 @@
-#include "../include/chu_init.h"
-#include "../include/gpio_core.h"
-#include "../include/vga_core.h"
+#include "chu_init.h"
+#include "gpio_core.h"
+#include "vga_core.h"
 #include <cstdlib>
 
 void test_start(GpoCore *led_p) {

@@ -1,8 +1,7 @@
 #ifndef _TIMER_CORE_H_INCLUDED
 #define _TIMER_CORE_H_INCLUDED
 
-#include "chu_io_rw.h"
-#include "chu_io_map.h"
+#include <stdint.h>
 
 class TimerCore {
     // register map

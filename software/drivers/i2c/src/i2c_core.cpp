@@ -1,4 +1,6 @@
 #include "i2c_core.h"
+#include "chu_io_rw.h"
+#include "chu_io_map.h"
 
 I2cCore::I2cCore(uint32_t core_base_addr) {
     base_addr = core_base_addr;

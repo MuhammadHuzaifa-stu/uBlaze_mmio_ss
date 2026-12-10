@@ -1,5 +1,5 @@
-#include "../include/vga_core.h" 
-#include "../include/chu_io_rw.h" 
+#include "vga_core.h" 
+#include "chu_io_rw.h" 
 #include <cstdlib>
 
 // GpvCore

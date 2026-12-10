@@ -1,8 +1,7 @@
 #ifndef _UART_CORE_H_INCLUDED
 #define _UART_CORE_H_INCLUDED
 
-#include "chu_io_rw.h"
-#include "chu_io_map.h"
+#include <stdint.h>
 
 class UartCore {
     // register map

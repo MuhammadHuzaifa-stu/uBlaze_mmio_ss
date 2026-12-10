@@ -1,3 +1,6 @@
+#ifndef VGA_CORE_H
+#define VGA_CORE_H
+
 #include <stdint.h>
 
 // The GpvCore class can be used for the bar test-pattern generation core 
@@ -88,5 +91,4 @@ class FrameCore {
         void swap(int &a, int &b);
 };
 
-
-
+#endif // VGA_CORE_H

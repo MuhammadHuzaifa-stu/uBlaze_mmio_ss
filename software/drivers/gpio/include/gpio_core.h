@@ -1,6 +1,7 @@
-#include "chu_init.h"
-#include "chu_io_rw.h"
-#include "chu_io_map.h"
+#ifndef GPIO_CORE_H
+#define GPIO_CORE_H
+
+#include <stdint.h>
 
 class GpoCore {
     // register map
@@ -53,3 +54,5 @@ public:
 private:
     uint32_t base_addr;
 };
+
+#endif // GPIO_CORE_H

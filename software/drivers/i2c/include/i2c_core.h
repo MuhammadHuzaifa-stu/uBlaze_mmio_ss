@@ -1,7 +1,7 @@
 #ifndef _I2C_CORE_H_INCLUDED
 #define _I2C_CORE_H_INCLUDED
 
-#include "chu_init.h"
+#include <stdint.h>
 
 class I2cCore {
     enum {
