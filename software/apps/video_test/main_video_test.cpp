@@ -1,4 +1,5 @@
 #include "chu_init.h"
+#include "chu_io_rw.h"
 #include "gpio_core.h"
 #include "vga_core.h"
 #include <cstdlib>

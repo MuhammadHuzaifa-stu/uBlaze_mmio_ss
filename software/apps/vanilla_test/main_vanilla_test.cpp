@@ -2,6 +2,7 @@
 #define SD_CS_PORT 0  // Assuming SD card is on SS bit 0
 
 #include "chu_init.h"
+#include "chu_io_rw.h"
 #include "gpio_core.h"
 #include "uart_core.h"
 #include "timer_core.h"

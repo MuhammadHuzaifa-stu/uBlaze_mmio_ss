@@ -1,6 +1,7 @@
-#include "spi_core.h"
+#include "chu_init.h"
 #include "chu_io_rw.h"
 #include "chu_io_map.h"
+#include "spi_core.h"
 
 SpiCore::SpiCore(uint32_t core_base_addr) {
     base_addr = core_base_addr;
@@ -43,10 +44,7 @@ void SpiCore::write_ss_n(uint32_t data) {
 }
 
 void SpiCore::write_ss_n(int bit_val, int bit_pos) {
-    if (bit_val)
-        ss_n_data |= (1U << bit_pos);
-    else
-        ss_n_data &= ~(1U << bit_pos);
+    bit_write(ss_n_data, bit_pos, bit_val);
     io_write(base_addr, SS_REG, ss_n_data);
 }
 

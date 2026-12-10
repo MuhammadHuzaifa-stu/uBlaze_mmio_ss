@@ -1,4 +1,5 @@
 #include "chu_init.h"
+#include "chu_io_rw.h"
 #include "timer_core.h"
 
 TimerCore _sys_timer(get_slot_addr(BRIDGE_BASE, TIMER_SLOT));

@@ -1,3 +1,4 @@
+#include "chu_init.h"
 #include "gpio_core.h"
 #include "chu_io_rw.h"
 #include "chu_io_map.h"
@@ -15,10 +16,7 @@ void GpoCore::write(uint32_t data) {
 }
 
 void GpoCore::write(int bit_value, int bit_pos) {
-    if (bit_value)
-        wr_data |= (1U << bit_pos);
-    else
-        wr_data &= ~(1U << bit_pos);
+    bit_write(wr_data, bit_pos, bit_value);
     io_write(base_addr, DATA_REG, wr_data);
 }
 
