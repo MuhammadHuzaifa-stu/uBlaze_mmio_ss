@@ -49,3 +49,15 @@ SDK.log
 *.protoinst
 build/
 vitis_ws/
+
+# ==========================================
+# Vivado XSIM / Simulation Artifacts
+# ==========================================
+xsim.dir/
+xsim.covdb/
+xcrg_report/
+*.pb
+*.wdb
+*.vcd
+webtalk*.jou
+webtalk*.log

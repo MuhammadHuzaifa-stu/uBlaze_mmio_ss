@@ -38,7 +38,7 @@ SW_MAIN ?= main_vanilla_test.cpp
 # ------------------------------------------------------------
 # Hardware source files
 # Hardware directory is scanned but never modified by this Makefile.
-HW_SRCS := $(shell find hardware -type d -name deprecated -prune -o \
+HW_SRCS := $(shell find hardware -type d \( -name deprecated -o -name verif \) -prune -o \
                 -type f \( -name '*.sv' -o -name '*.v' -o -name '*.txt' \
                            -o -name '*.f' -o -name '*.xdc' \) -print) \
            scripts/build_hw.tcl scripts/flist.tcl
