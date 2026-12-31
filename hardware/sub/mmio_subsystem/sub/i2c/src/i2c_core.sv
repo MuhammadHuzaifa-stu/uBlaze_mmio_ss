@@ -26,6 +26,7 @@ module i2c_core #(
 
     logic                          wr_i2c;
     logic                          wr_dvsr;
+    logic                          i2c_master_done;
 
     logic                          rdy;
     logic                          ack;
@@ -45,7 +46,7 @@ module i2c_core #(
         .sda           ( sda                            ),
         .dout          ( dout                           ),
         .rdy           ( rdy                            ),
-        .i2c_done_tick (                                ),
+        .i2c_done_tick ( i2c_master_done                ),
         .ack           ( ack                            )
     );
 
@@ -67,6 +68,6 @@ module i2c_core #(
     assign wr_dvsr = cs && wr_en && ~addr[0]; // addr 0 is for DVSR
     assign wr_i2c  = cs && wr_en &&  addr[0]; // addr 1 is for I2C command and data
     // read data
-    assign rdata   = {{(DATA_WIDTH-I2C_DATA_W-1-1){1'b0}}, ack, rdy, dout};
+    assign rdata   = {{(DATA_WIDTH-I2C_DATA_W-1-1-1){1'b0}}, i2c_master_done, ack, rdy, dout};
 
 endmodule
