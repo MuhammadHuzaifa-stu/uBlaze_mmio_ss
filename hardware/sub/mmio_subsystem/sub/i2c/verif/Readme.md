@@ -21,12 +21,12 @@ i2c/
 └── verif/
     ├── Makefile                 # Vivado XSIM / UVM 1.2 / XCRG build & run flow
     ├── Readme.md                # This file
-    ├── docs/                    # Verification plan (vplan.md) and debug notes
+    ├── docs/                    # Design spec (i2c_design_spec.md) and verification plan (vplan.md)
     ├── common/                  # Shared across sv_legacy, sv_layered, and uvm
     │   ├── i2c_pkg.sv           # TB parameters, command encodings, FSM state enum
     │   ├── i2c_slave_bfm.sv     # OpenCores I2C slave Bus Functional Model (16B mem)
-    │   ├── i2c_assertions.sv    # SVA protocol assertions (for SVA-capable simulators)
-    │   ├── i2c_coverage.sv      # Functional covergroups
+    │   ├── i2c_assertions.sv    # Concurrent SVA protocol assertions (bound via bind)
+    │   ├── i2c_coverage.sv      # Functional covergroups (bound via bind, xcrg-ready)
     │   └── if/                  # Shared SystemVerilog interfaces (mmio_if, i2c_if)
     ├── sv_legacy/               # Stage 0: Procedural/task-based TB
     │   ├── flist_tb.f           # Block verification file list
@@ -54,7 +54,7 @@ i2c/
 | :--- | :--- | :--- | :--- |
 | `0` | Write | `DVSR` | Clock divider: `dvsr = f_sys / (4 * f_i2c)` (16-bit) |
 | `1` | Write | `CMD / DATA` | `[7:0]` write data (or `[0]` master NACK on read), `[10:8]` command |
-| Any | Read | `STATUS / RX` | `[7:0]` `dout`, `[8]` `rdy`, `[9]` `ack` |
+| Any | Read | `STATUS / RX` | `[7:0]` `dout`, `[8]` `rdy`, `[9]` `ack` (`0`=ACK, `1`=NACK), `[10]` `i2c_done_tick` |
 
 ### Supported Commands (`cmd[2:0]`)
 
@@ -144,12 +144,12 @@ make cleanall    # Remove all build/ outputs across all TBs
 
 ---
 
-## Vivado 2019.2 XSIM Notes & Current Limitations
+## Vivado 2019.2 XSIM Notes & Limitations
 
 * **UVM 1.2 Support**: Enabled automatically when `TB=uvm` (or manually via `USE_UVM=1`), passing `-L uvm --uvm_version 1.2` to `xvlog` and `xelab`.
-* **Functional Coverage (`xcrg`)**: XSIM collects SystemVerilog `covergroup` data into `build/<TB>/cov_db/xsim.covdb`. Run `make report` to generate HTML (`build/<TB>/coverage_report/dashboard.html`) and text reports.
-* **SVA & `bind` in `sv_legacy`**: Vivado XSIM does not evaluate SystemVerilog concurrent assertions (`assert property`), though `common/i2c_assertions.sv` compiles cleanly under `xvlog --sv`. In `sv_legacy/tb_i2c_core.sv`, the `bind` blocks for `i2c_coverage` and `i2c_assertions` are currently guarded under `` `ifdef VCS ``; immediate assertions and scoreboard/monitor checks work natively in XSIM.
-* **Burst Read `done` Bit**: `sv_legacy/tb_i2c_core.sv` samples `done` from `rdata[10]` during Test 4, whereas `src/i2c_core.sv` currently maps `{ack, rdy, dout}` to `rdata[9:0]` without exposing `i2c_done_tick`. To be aligned in the upcoming DUT/TB updates.
+* **SVA & `bind` Support**: Basic concurrent SVA (`assert property`, `|->`, `|=>`, `##N`, `disable iff`, `$rose`/`$fell`/`$stable`/`$past`) and `bind` work natively in Vivado 2019.2 XSIM. Both `common/i2c_assertions.sv` and `common/i2c_coverage.sv` are bound directly to `u_dut` in `sv_legacy/tb_i2c_core.sv`. Unsupported XSIM SVA features (across Vivado releases) include deferred assertions (`assert #0`/`final`), `expect`, procedural concurrent assertions, SVA `cover property` reporting, and advanced LTL operators.
+* **Functional Coverage (`xcrg`)**: XSIM collects SystemVerilog `covergroup` data into `build/<TB>/cov_db/xsim.covdb`. Run `make report` to generate HTML (`build/<TB>/coverage_report/dashboard.html`) and text reports. For cross `ignore_bins` portability in XSIM, use `binsof(cp) intersect {vals}` rather than `binsof(cp.bin_name)`.
+* **Code Coverage**: XSIM code coverage (`xelab -cc_type sbct`) was introduced in Vivado 2021.1 and is not available in Vivado 2019.2; `make report` covers functional (`covergroup`) coverage only.
 * **File List Convention (`flist_tb.f`)**: Write paths relative to the `<TB>/` directory (one per line; `//` or `#` comments and `-i <dir>` include flags are supported).
 
 ---

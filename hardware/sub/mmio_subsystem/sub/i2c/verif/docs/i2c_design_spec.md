@@ -41,7 +41,7 @@ flowchart LR
     subgraph CORE["i2c_core"]
         DEC["Addr Decode\naddr[0]==0: wr_dvsr\naddr[0]==1: wr_i2c"]
         DVSR["dvsr_reg[15:0]"]
-        RD["rdata[31:0]\n{22'b0, ack, rdy, dout}"]
+        RD["rdata[31:0]\n{21'b0, done, ack, rdy, dout}"]
 
         subgraph MASTER["i2c_master"]
             FSM["12-State FSM\n+ Quarter-Bit Timer (c_reg)\n+ Bit Counter (bit_reg)"]
@@ -58,7 +58,7 @@ flowchart LR
     FSM <--> SHFT
     FSM --> IOBUF
     SHFT -->|"dout[7:0], ack"| RD
-    FSM -->|"rdy"| RD
+    FSM -->|"rdy, done"| RD
     RD --> BUS
     IOBUF -->|"scl (output tri)\nsda (inout tri)"| EXT["External I2C Bus\n(External Pull-ups)"]
 ```
@@ -101,7 +101,7 @@ flowchart LR
 | `dout` | Out | `8` | `rdata[7:0]` (`rx_reg[8:1]`) |
 | `rdy` | Out | `1` | `rdata[8]` (`1` in `IDLE` and `HOLD`) |
 | `ack` | Out | `1` | `rdata[9]` (`rx_reg[0]`: `0` = ACK, `1` = NACK) |
-| `i2c_done_tick` | Out | `1` | **Unconnected** in `i2c_core` (1-cycle pulse at end of `DATA4` on bit 8) |
+| `i2c_done_tick` | Out | `1` | `rdata[10]` (1-cycle pulse at end of `DATA4` on bit 8) |
 
 ---
 
@@ -119,10 +119,10 @@ wr_i2c  = cs && wr_en &&  addr[0]; // Any odd  offset (0x1, 0x3, ..., 0x1F)
 Reads are purely combinational and ignore `cs`, `rd_en`, and `addr` (the parent `mmio_controller` handles slot selection):
 
 ```systemverilog
-rdata = {22'b0, ack, rdy, dout};
+rdata = {21'b0, i2c_master_done, ack, rdy, dout};
 ```
 
-> Note: The C++ driver (`i2c_core.h`) defines `DVSR_REG = 0`, `WR_REG = 1`, `RD_REG = 2`. Reading offset `0`, `1`, `2`, or any other offset returns the exact same `{22'b0, ack, rdy, dout}` word.
+> Note: The C++ driver (`i2c_core.h`) defines `DVSR_REG = 0`, `WR_REG = 1`, `RD_REG = 2`. Reading offset `0`, `1`, `2`, or any other offset returns the exact same `{21'b0, i2c_master_done, ack, rdy, dout}` word.
 
 ### 4.2 Register Summary
 
@@ -130,7 +130,7 @@ rdata = {22'b0, ack, rdy, dout};
 | :---: | :---: | :--- | :---: | :--- |
 | `0x0` *(even)* | W | `DVSR_REG` | `0x0000` | 16-bit quarter-period clock divider |
 | `0x1` *(odd)* | W | `CMD_DATA_REG` | — *(pulsed)* | Issues an I2C command + data/NACK payload |
-| `0x2` *(any)* | R | `STATUS_RX_REG` | `0x0000_0100` | Live `{ack, rdy, dout}` status and received byte |
+| `0x2` *(any)* | R | `STATUS_RX_REG` | `0x0000_0100` | Live `{done, ack, rdy, dout}` status and received byte |
 
 ### 4.3 Bitfield Definitions
 
@@ -150,7 +150,8 @@ rdata = {22'b0, ack, rdy, dout};
 #### `STATUS_RX_REG` (Read, any `addr`)
 | Bits | Field | Access | Reset | Description |
 | :---: | :--- | :---: | :---: | :--- |
-| `[31:10]` | Reserved | R | `22'b0` | Always reads `0` (`i2c_done_tick` is **not** exposed) |
+| `[31:11]` | Reserved | R | `21'b0` | Always reads `0` |
+| `[10]` | `done` | R | `1'b0` | 1-clock-cycle `i2c_done_tick` pulse at the end of `DATA4` on bit 8 (`dout` and `ack` are valid). |
 | `[9]` | `ack` | R | `1'b0` | Raw 9th bit sampled from `sda` (`rx_reg[0]`). **Active-low I2C convention:** `0` = ACK received, `1` = NACK received. |
 | `[8]` | `rdy` | R | `1'b1` | `1` when `i2c_master` is in `IDLE` or `HOLD` and ready to accept a command; `0` while busy. |
 | `[7:0]` | `dout` | R | `8'h00` | Last 8-bit byte shifted in from `sda` (`rx_reg[8:1]`). Valid once `rdy` returns to `1` after a `RD_CMD`. |
@@ -297,5 +298,5 @@ These RTL behaviors are directly observed in `i2c_core.sv` and `i2c_master.sv` a
 6. **Reserved Commands (`3'b101`–`3'b111`) in `HOLD`:** Fall through to the `default:` data-transfer path with `into = 0` for all 9 bits.
 7. **`START_CMD` Issued in `HOLD`:** Behaves identically to `RESTART_CMD` (`NS = RESTART`).
 8. **Counter `c_reg` Not Cleared on `STOP2 → IDLE`:** `STOP2` transitions to `IDLE` without setting `c_next = 0` (harmless because `IDLE → START1` clears `c_next = 0`, and `c_reg` free-runs while waiting in `IDLE` and `HOLD`).
-9. **`i2c_done_tick` Unconnected in `i2c_core`:** `rdata[10]` is permanently `0`; completion must be detected via `rdy` (`rdata[8]`).
+9. **`i2c_done_tick` Single-Cycle Pulse (`rdata[10]`):** `rdata[10]` pulses high for only **1 system clock cycle** at the end of `DATA4` (bit 8) before `DATA_END`; software polling should continue using `rdy` (`rdata[8]`), which remains asserted throughout `HOLD`/`IDLE`.
 10. **Command Writes While Busy (`rdy == 0`):** Silently ignored; `wr_i2c` must only be asserted when `rdy == 1` (and for a single cycle, or held only until `rdy` drops, otherwise a sustained `wr_i2c` would re-trigger the next command immediately upon re-entering `HOLD`/`IDLE`).

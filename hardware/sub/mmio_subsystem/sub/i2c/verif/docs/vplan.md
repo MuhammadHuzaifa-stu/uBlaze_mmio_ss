@@ -13,7 +13,7 @@
 ## 1. Verification Objectives & Scope
 
 ### In Scope
-1. **MMIO Register Interface:** `DVSR_REG` write, `CMD_DATA_REG` write, `STATUS_RX_REG` readback (`dout`, `rdy`, `ack`), address aliasing (`addr[0]`-only write decode), ignored writes when `cs=0` or `wr_en=0` or `rdy=0`.
+1. **MMIO Register Interface:** `DVSR_REG` write, `CMD_DATA_REG` write, `STATUS_RX_REG` readback (`dout`, `rdy`, `ack`, `done`), address aliasing (`addr[0]`-only write decode), ignored writes when `cs=0` or `wr_en=0` or `rdy=0`.
 2. **I2C Master Protocol Compliance:** Valid START, Repeated-START, STOP, 8-bit MSB-first Write + Slave ACK/NACK sampling, 8-bit MSB-first Read + Master ACK/NACK generation, open-drain (`0`/`Z`) signaling, SDA stability while SCL is high, bus-free state after STOP.
 3. **Clock & Timing Accuracy:** Exact quarter/half-bit periods and SCL frequency across Standard (100 kHz), Fast (400 kHz), Fast-Mode Plus (1 MHz), and boundary `dvsr` values.
 4. **Transaction Scenarios:** Single-byte write/read, multi-byte burst write/read (up to and across BFM wrap boundary), back-to-back transactions (with and without idle gaps), chained repeated-START transfers (EEPROM random-read pattern), slave NACK handling (wrong slave address, out-of-range memory address).
@@ -70,8 +70,8 @@ flowchart LR
      * Every `RD_CMD` byte observed from the slave on `sda`/`scl` matches `dout` (`rdata[7:0]`), and the 9th bit observed on `sda` matches the requested `nack` (`wdata[0]`).
      * Every `START`, `RESTART`, and `STOP` issued on MMIO produces the corresponding bus condition (and no spurious conditions).
      * Reset cleanly flushes scoreboard in-flight state and verifies bus returns to `SCL=H, SDA=H` with `rdata == 32'h0000_0100`.
-2. **Protocol & Timing Checker (inside `i2c_if` / I2C Monitor):**
-   * *Important XSIM note:* Vivado XSIM 2019.2 does **not** evaluate concurrent SVA (`assert property`). Keep `common/i2c_assertions.sv` for VCS/Questa portability, **and** implement equivalent cycle-accurate procedural checks with immediate `assert (...) else $error(...)` inside the I2C monitor/interface so XSIM catches every protocol violation:
+2. **SVA Assertions & Protocol/Timing Checker (`i2c_assertions.sv` + `i2c_if` / I2C Monitor):**
+   * *Vivado 2019.2 XSIM support:* Basic concurrent SVA (`assert property`, `|->`, `|=>`, `##N`, `disable iff`, `$rose`/`$fell`/`$stable`/`$past`) and `bind` are natively evaluated in Vivado 2019.2 XSIM, so `common/i2c_assertions.sv` runs live in simulation. Complement it with cycle-count timing checks and watchdog timeouts inside the I2C monitor/interface (avoiding XSIM-unsupported deferred assertions `assert #0`/`final`, `expect`, and procedural concurrent assertions):
      * **Open-drain check:** Master never drives `1'b1` strongly (only `1'b0` or `1'bz`, observed via pull-up `1'b1`, never `X` after reset).
      * **SDA stability during SCL high:** No `sda` transition while `scl === 1'b1` except legitimate `START` (`sda` falling) and `STOP` (`sda` rising).
      * **Timing check:** Measured SCL high width = `2*(dvsr+1)` cycles, SCL low width = `2*(dvsr+1)` cycles, total bit period = `4*(dvsr+1)` cycles (within ±1 cycle tolerance for pipeline edge).
@@ -132,7 +132,7 @@ These tests deliberately target the RTL caveats documented in `i2c_design_spec.m
 
 All covergroups are sampled cleanly via transaction objects in `sv_layered` / UVM (`uvm_subscriber`) and exported with Vivado `xcrg`.
 
-> **Polarity Fix vs. `sv_legacy/common/i2c_coverage.sv`:** In I2C and `i2c_master.sv`, `ack = rx_reg[0]` is **active-low** (`1'b0` = ACK, `1'b1` = NACK). Ensure coverpoint bins reflect `got_ack = {1'b0}` and `got_nack = {1'b1}`.
+> **Active-Low ACK Polarity:** In I2C and `i2c_master.sv`, `ack = rx_reg[0]` is **active-low** (`1'b0` = ACK, `1'b1` = NACK). All covergroups (`common/i2c_coverage.sv`, `cg_i2c_txn`, and `cg_i2c_fsm`) use `got_ack = {1'b0}` and `got_nack = {1'b1}`.
 
 ### 5.1 Transaction-Level Covergroup (`cg_i2c_txn`)
 
@@ -207,7 +207,7 @@ To ensure Stage 2 (`verif/uvm/`) covers the full skill set expected in ASIC DV r
 | `TC02` MMIO reg access & aliasing | — | [ ] | [ ] | |
 | `TC03` Single-byte write | Partial | [ ] | [ ] | |
 | `TC04` Single-byte read | Partial | [ ] | [ ] | |
-| `TC05` Burst write & read | Partial | [ ] | [ ] | `sv_legacy` Test 4 blocked by `rdata[10]` |
+| `TC05` Burst write & read | Pass (16B) | [ ] | [ ] | `sv_legacy` Tests 1–4 passing after wiring `rdata[10]` |
 | `TC06` Repeated-START chain | — | [ ] | [ ] | |
 | `TC07` Slave NACK handling | — | [ ] | [ ] | |
 | `TC08` Frequency sweep (100k/400k/1M) | 100k only | [ ] | [ ] | |

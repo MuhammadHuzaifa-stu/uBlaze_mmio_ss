@@ -89,33 +89,29 @@ module tb_i2c_core ();
     // coverage
     //////////////////////////////////////////////
 
-    `ifdef VCS
-        bind tb_i2c_core.u_dut i2c_coverage u_cov_bind (
-            .clk   ( clk    ),
-            .arst_n( arst_n ),
-            .cs    ( cs     ),
-            .wr_en ( wr_en  ),
-            .rd_en ( rd_en  ),
-            .addr  ( addr   ),
-            .wdata ( wdata  ),
-            .rdata ( rdata  ),
-            .scl   ( scl    ),
-            .sda   ( sda    )
-        );
-    `endif
+    bind tb_i2c_core.u_dut i2c_coverage u_cov_bind (
+        .clk   ( clk    ),
+        .arst_n( arst_n ),
+        .cs    ( cs     ),
+        .wr_en ( wr_en  ),
+        .rd_en ( rd_en  ),
+        .addr  ( addr   ),
+        .wdata ( wdata  ),
+        .rdata ( rdata  ),
+        .scl   ( scl    ),
+        .sda   ( sda    )
+    );
 
     //////////////////////////////////////////////
     // assertions
     //////////////////////////////////////////////
 
-    `ifdef VCS
-        bind tb_i2c_core.u_dut i2c_assertions u_assert_bind (
-            .clk   ( clk    ),
-            .arst_n( arst_n ),
-            .scl   ( scl    ),
-            .sda   ( sda    )
-        );
-    `endif
+    bind tb_i2c_core.u_dut i2c_assertions u_assert_bind (
+        .clk   ( clk    ),
+        .arst_n( arst_n ),
+        .scl   ( scl    ),
+        .sda   ( sda    )
+    );
 
     assign rx_data = rdata[I2C_DATA_W-1:0];
     assign rdy     = rdata[I2C_DATA_W    ]; // ready bit is bit 8 of rdata

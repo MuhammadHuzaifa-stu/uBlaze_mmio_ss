@@ -40,18 +40,30 @@ module i2c_coverage
     inout  tri                    sda
 );
     
+    logic [I2C_DVSR_W-1:0] dvsr_val;
+    logic [I2C_CMD_W-1:0]  cmd_val;
+    logic                  rd_nack_val;
+    logic                  rdy_val;
+    logic                  ack_val;
+
+    assign dvsr_val    = wdata[I2C_DVSR_W-1:0];
+    assign cmd_val     = wdata[I2C_DATA_W +: I2C_CMD_W];
+    assign rd_nack_val = wdata[0];
+    assign rdy_val     = rdata[I2C_DATA_W];
+    assign ack_val     = rdata[I2C_DATA_W + 1];
+
     covergroup i2c_cg @(posedge clk);
         
         // only cover the freq when the master is writing to the status register at val/rdy handshake
-        cp_freq: coverpoint wdata[I2C_DVSR_W-1:0] iff (cs && wr_en && (addr[0] == 0)) {
+        cp_freq: coverpoint dvsr_val iff (cs && wr_en && (addr[0] == 0)) {
             // fsys = 100MHz, dvsr = fsys / (4 * fi2c) => dvsr = 250 for 100kHz
             bins freq_100kHz = {      'hFA};
             bins freq_400kHz = {'h3E, 'h3F}; // dvsr = 62.5 for 400kHz
-            bins freq_1MHz   = {      'h19}; // dvsr = 25 for 100kHz
+            bins freq_1MHz   = {      'h19}; // dvsr = 25 for 1MHz
         }
 
         // only cover the command when the master is writing to the command register at val/rdy handshake
-        cp_cmd: coverpoint wdata[I2C_DATA_W +: I2C_CMD_W] iff (cs && wr_en && (addr[0] == 1) && (rdata[I2C_DATA_W] == 1)) {
+        cp_cmd: coverpoint cmd_val iff (cs && wr_en && (addr[0] == 1) && rdy_val) {
             bins cmd_start   = {START_CMD  }; 
             bins cmd_wr      = {WR_CMD     };
             bins cmd_rd      = {RD_CMD     };
@@ -60,15 +72,15 @@ module i2c_coverage
         }
 
         // Was NACK requested on read? (last byte of read)
-        cp_read_nack: coverpoint wdata[0] iff (cs && wr_en && (addr[0] == 1) && (wdata[I2C_DATA_W +: I2C_CMD_W] == RD_CMD) && (rdata[I2C_DATA_W] == 1)) {
+        cp_read_nack: coverpoint rd_nack_val iff (cs && wr_en && (addr[0] == 1) && (cmd_val == RD_CMD) && rdy_val) {
             bins read_with_ack  = {1'b0};  // mid-burst read
             bins read_with_nack = {1'b1};  // last byte read
         }
 
-        // ACK/NACK received from slave, only cover when rdy is high
-        cp_ack: coverpoint rdata[I2C_DATA_W + 1] iff (rdata[I2C_DATA_W] == 1) {
-            bins got_ack  = {1'b1};
-            bins got_nack = {1'b0};
+        // ACK/NACK received from slave (active-low I2C: 0 = ACK, 1 = NACK), sampled when rdy is high
+        cp_ack: coverpoint ack_val iff (rdy_val) {
+            bins got_ack  = {1'b0};
+            bins got_nack = {1'b1};
         }
 
         // All FSM states visited
@@ -113,17 +125,10 @@ module i2c_coverage
         // } --> As setting freq and setting commands are mutually exclusive, this cross will never hit.
 
         // cover the combinations of command and ACK/NACK
-        // cx_cmd_ack: cross cp_cmd, cp_ack;
         cx_cmd_ack: cross cp_cmd, cp_ack {
-            // START and STOP are bus conditions — slave never ACKs/NACKs them
-            // These combinations are structurally impossible
-            ignore_bins start_nack   = binsof(cp_cmd.cmd_start)   && binsof(cp_ack.got_nack);
-            ignore_bins stop_nack    = binsof(cp_cmd.cmd_stop)    && binsof(cp_ack.got_nack);
-            ignore_bins restart_nack = binsof(cp_cmd.cmd_restart) && binsof(cp_ack.got_nack);
-            
-            ignore_bins start_ack    = binsof(cp_cmd.cmd_start)   && binsof(cp_ack.got_ack);
-            ignore_bins stop_ack     = binsof(cp_cmd.cmd_stop)    && binsof(cp_ack.got_ack);
-            ignore_bins restart_ack  = binsof(cp_cmd.cmd_restart) && binsof(cp_ack.got_ack);
+            // START, STOP, and RESTART are bus conditions — slave never ACKs/NACKs them.
+            // Use 'intersect' (rather than binsof(cp.bin_name)) for Vivado XSIM portability.
+            ignore_bins non_data_cmds = binsof(cp_cmd) intersect {START_CMD, STOP_CMD, RESTART_CMD};
         }
     
     endgroup
